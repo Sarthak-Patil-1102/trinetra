@@ -2,13 +2,20 @@
   {
     "id": "FEED-2026-SSTI",
     "title": "Server-Side Template Injection in Flask render_template_string",
-    "stack": ["flask", "jinja2"],
+    "stack": [
+      "flask",
+      "jinja2"
+    ],
     "severity": "CRITICAL",
     "cwe": "CWE-1336",
     "astra": {
       "id": "A09",
       "name": "Server-Side Template Injection (SSTI)",
-      "endpoints": ["/greet", "/hello", "/welcome"],
+      "endpoints": [
+        "/greet",
+        "/hello",
+        "/welcome"
+      ],
       "param": "name",
       "payload": "{{7*7}}",
       "expect_contains": "49",
@@ -18,24 +25,63 @@
   {
     "id": "FEED-2026-WPUPLOAD",
     "title": "Arbitrary file upload in a WordPress PHP plugin",
-    "stack": ["php", "wordpress"],
+    "stack": [
+      "php",
+      "wordpress"
+    ],
     "severity": "HIGH",
     "cwe": "CWE-434",
     "astra": {
-      "id": "A50", "name": "WP plugin arbitrary upload",
-      "endpoints": ["/wp-upload"], "param": "f", "payload": "x",
-      "expect_contains": "ok", "fix": "n/a"
+      "id": "A50",
+      "name": "WP plugin arbitrary upload",
+      "endpoints": [
+        "/wp-upload"
+      ],
+      "param": "f",
+      "payload": "x",
+      "expect_contains": "ok",
+      "fix": "n/a"
     }
   },
   {
     "id": "FEED-2026-SQLI",
     "title": "SQL injection in a login form (technique already covered)",
-    "stack": ["flask"],
+    "stack": [
+      "flask"
+    ],
     "severity": "CRITICAL",
     "cwe": "CWE-89",
     "astra": {
-      "id": "A01", "name": "SQL injection", "endpoints": ["/login"],
-      "param": "u", "payload": "x", "expect_contains": "x", "fix": "n/a"
+      "id": "A01",
+      "name": "SQL injection",
+      "endpoints": [
+        "/login"
+      ],
+      "param": "u",
+      "payload": "x",
+      "expect_contains": "x",
+      "fix": "n/a"
+    }
+  },
+  {
+    "id": "FEED-2026-WERKZEUG",
+    "title": "Exposed Werkzeug debugger console on a Flask app left in debug mode",
+    "stack": [
+      "flask",
+      "werkzeug"
+    ],
+    "severity": "CRITICAL",
+    "cwe": "CWE-489",
+    "astra": {
+      "id": "A22",
+      "name": "Exposed debug console (Werkzeug)",
+      "endpoints": [
+        "/console"
+      ],
+      "param": "probe",
+      "payload": "1",
+      "expect_contains": "Werkzeug Debugger",
+      "fix": "Never run Flask with debug=True outside your own machine. The debugger console gives anyone who unlocks it a Python shell on your server."
     }
   }
 ]

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trinetra Pitch Deck</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232B2B2E'/%3E%3Cpath d='M12 4.5 19.5 12 12 19.5 4.5 12z' fill='%23F2C14E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident product launch shown to industry judges
+   IDEA   a record released in "volumes": the score sleeve and gold disc from the product's own dashboard
+   PICTURE each slide's one large thing: a big number, a real Studio screenshot, or a working diagram
+   COLOUR the product's own brand, fixed in both themes: matte charcoal, dusty purple, gold, coral for danger
+   TYPE   Anton display + Inter text + JetBrains Mono for code
+   LAYOUT one slide per screen, sideways snap; on a phone each slide stacks and scrolls on its own */
+:root{color-scheme:dark;--char:#2B2B2E;--deep:#232326;--line:#3B3B40;--pur:#6B5B7B;--plt:#A898BD;--gold:#F2C14E;--crit:#E5654F;--ok:#7FB58A;--ink:#EFE9DD;--mute:#A6A1AC;--faint:#77737D;
+--display:'Anton',Impact,'Arial Narrow Bold',sans-serif;--body:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--char);color:var(--ink);font:17px/1.55 var(--body);overflow:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--gold)}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(28px,5vh,64px) max(6vw,18px) 96px;display:flex;flex-direction:column}
+.wrap{max-width:1240px;width:100%;margin:auto}
+.D{font-family:var(--display);text-transform:uppercase;font-weight:400;letter-spacing:.2px}
+h1,h2{font-family:var(--display);text-transform:uppercase;font-weight:400;line-height:.98;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,84px)}
+h2 .p{color:var(--pur)}h2 .g{color:var(--gold)}
+.sub{font-size:clamp(17px,1.6vw,22px);color:#d9d3c8;max-width:760px;margin:18px 0 0;line-height:1.5}
+.k{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:14px}
+.src{font-size:13px;color:var(--faint);margin-top:18px}
+.src a{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:28px;margin:4px 0 8px;line-height:1}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.45);background:var(--deep)}
+.shot img{display:block;width:100%;height:auto}
+.big{font-family:var(--display);line-height:.85;font-size:clamp(120px,22vw,300px);color:var(--gold)}
+ul.pts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+ul.pts li{padding-left:26px;position:relative;font-size:clamp(16px,1.4vw,19px);color:#d9d3c8}
+ul.pts li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+ul.pts b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;color:var(--faint);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid #34343a;vertical-align:top}
+td.n{text-align:right;font-family:var(--display);font-size:26px;white-space:nowrap}
+tr.us td{background:rgba(242,193,78,.08)}
+tr.us td:first-child{color:var(--gold);font-weight:700}
+.scroll{overflow-x:auto}
+code,pre{font-family:var(--mono)}
+pre.code{background:#1b1b1e;border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:14px;line-height:1.6;color:#d8d2c6;overflow-x:auto;margin:0}
+pre.code .c{color:var(--faint)}pre.code .g{color:var(--gold)}pre.code .x{color:var(--crit)}pre.code .o{color:var(--ok)}
+/* cover sleeve */
+.stage{position:relative;aspect-ratio:1/0.82;width:min(100%,470px);justify-self:end}
+.vinyl{position:absolute;right:0;top:9%;width:76%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#151517 0 2px,#1c1c1f 2px 4px);box-shadow:0 18px 40px rgba(0,0,0,.5);animation:spin 18s linear infinite}
+.vinyl::after{content:"";position:absolute;inset:0;margin:auto;width:30%;height:30%;border-radius:50%;background:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sleeve{position:absolute;left:0;top:0;width:82%;aspect-ratio:1;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#5E5070,#6B5B7B 45%,#8A7A9A);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.sun{position:absolute;left:17%;top:12%;width:50%;aspect-ratio:1;border-radius:50%;background:var(--gold);box-shadow:0 0 60px 18px rgba(242,193,78,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2B2B2E}
+.sun .n{font-family:var(--display);font-size:clamp(40px,6vw,70px);line-height:1}
+.sun .u{font-size:11px;font-weight:700}
+.st{position:absolute;left:6%;bottom:6%;font-family:var(--display);font-size:clamp(26px,3.4vw,40px);line-height:.9;text-transform:uppercase}
+.stk{position:absolute;right:2%;bottom:0;width:28%;aspect-ratio:1;border-radius:50%;background:var(--gold);color:#2B2B2E;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--display);font-size:clamp(14px,1.6vw,20px);line-height:.95;transform:rotate(-12deg);text-transform:uppercase}
+/* flow diagram */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:34px;align-items:stretch}
+.st8{position:relative;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:18px 16px;margin-right:22px}
+.st8:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:14px;height:14px;border-top:3px solid var(--gold);border-right:3px solid var(--gold);transform:translateY(-50%) rotate(45deg)}
+.st8 b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase;font-weight:400;margin-bottom:6px}
+.st8 span{font-size:14px;color:var(--mute);line-height:1.5;display:block}
+.st8 code{font-size:12px;color:var(--plt)}
+.loop{margin-top:16px;border:1px dashed var(--pur);border-radius:12px;padding:14px 18px;color:#d9d3c8;font-size:15px}
+.loop b{color:var(--plt)}
+/* chips */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink)}
+.tag.g{border-color:var(--gold);color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1d1d1f;border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none;font-size:15px;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+#qr{width:180px;height:180px;background:#fff;border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;color:#333;font-size:12px;text-align:center}
+#qr svg{width:100%;height:100%}
+/* chrome */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:14px;padding:12px max(4vw,14px);background:linear-gradient(transparent,rgba(30,30,33,.95) 40%)}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:17px;letter-spacing:1px;text-transform:uppercase}
+.brand i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.prog{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.nav{background:var(--deep);border:1px solid var(--line);color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:18px;cursor:pointer}
+.nav:hover{border-color:var(--gold)}
+.nav:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.count{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hint{font-size:12px;color:var(--faint);white-space:nowrap}
+.notes{position:fixed;left:max(4vw,14px);right:max(4vw,14px);bottom:70px;z-index:5;background:rgba(27,27,30,.97);border:1px solid var(--pur);border-radius:12px;padding:16px 20px;font-size:16px;line-height:1.55;color:#e6e0d4;display:none;max-height:40vh;overflow:auto}
+.notes.on{display:block}
+.notes b{color:var(--gold);font-size:12px;display:block;margin-bottom:6px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.st8{margin:0 0 18px}.st8:not(:last-child)::after{right:50%;top:auto;bottom:-15px;transform:translateX(50%) rotate(135deg)}.stage{justify-self:start;width:min(100%,360px)}.hint{display:none}}
+@media(max-width:600px){.slide{padding-top:28px}.wrap{margin:0 auto}body{font-size:16px}table{font-size:13px}td,th{padding:8px 6px}td.n{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.vinyl{animation:none}.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 COVER -->
+<section class="slide" id="cover" data-notes="Open with the 30-second pitch. Look at the judges, not the screen. Then press the right arrow.">
+<div class="wrap grid2">
+  <div>
+    <div class="k">Python &amp; AI Student Innovation Showcase</div>
+    <h1 style="font-size:clamp(72px,12vw,170px)"><span style="color:var(--pur)">Trinetra</span></h1>
+    <p class="sub" style="font-size:clamp(22px,2.4vw,32px);color:var(--ink);margin-top:10px">Three eyes for code that <span style="color:var(--gold)">AI wrote.</span></p>
+    <p class="sub">It reads your code, attacks your running app to <b>prove</b> what is broken, shows the fix, and stops the bug from coming back.</p>
+    <p class="src" style="font-size:14px;color:var(--mute)">Built by Sarthak J Patil</p>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="vinyl"></div>
+    <div class="sleeve"><div class="sun"><div class="n">56</div><div class="u">ASTRAS</div></div><div class="st">Proof<br>not guesses</div></div>
+    <div class="stk">Built in<br>Python</div>
+  </div>
+</div></section>
+
+<!-- 2 HOOK -->
+<section class="slide" id="hook" data-notes="Pause after saying the number. Then: 'And the people writing this code are students like us, who have never run a security tool.'">
+<div class="wrap grid2">
+  <div class="big">45%</div>
+  <div>
+    <h2><span class="p">of AI-written code</span><br><span class="g">ships a security hole.</span></h2>
+    <p class="sub">When AI coding models had a choice between a secure and an insecure way to write code, they picked the insecure one nearly half the time. Code that works is not code that is safe.</p>
+    <p class="src">Veracode 2025 GenAI Code Security Report: 80 coding tasks, 100+ language models. <a href="https://www.veracode.com/report/genai-code-security">veracode.com</a></p>
+  </div>
+</div></section>
+
+<!-- 3 EVIDENCE -->
+<section class="slide" id="evidence" data-notes="This slide connects the problem to our demo. Hardcoded secrets and debug mode are exactly what the wall and the third eye catch live today.">
+<div class="wrap">
+  <h2><span class="p">The two most dangerous mistakes</span><br><span class="g">are the simplest ones.</span></h2>
+  <div class="grid3">
+    <div class="card"><div class="big" style="font-size:96px">11<span style="font-size:42px;color:var(--faint)">/23</span></div><h3>Hardcoded secrets</h3><p>The most common critical flaw found in vibe-coded apps: passwords and keys written straight into the code.</p></div>
+    <div class="card"><div class="big" style="font-size:96px">6<span style="font-size:42px;color:var(--faint)">/23</span></div><h3>Debug mode left on</h3><p>The next most common: a developer console that lets anyone run code on the server.</p></div>
+    <div class="card"><div class="big" style="font-size:96px;color:var(--plt)">400+</div><h3>Exposed secrets</h3><p>Found across 5,600 public vibe-coded apps, along with more than 2,000 vulnerabilities.</p></div>
+  </div>
+  <p class="sub" style="margin-top:26px">Trinetra's demo today catches <b style="color:var(--gold)">both</b> of the top two, live.</p>
+  <p class="src">Xint study via SecurityWeek, 2026 (<a href="https://www.securityweek.com/vibe-coded-apps-riddled-with-exploitable-security-flaws/">securityweek.com</a>) · Escape research, 2025 (<a href="https://escape.tech/blog/methodology-how-we-discovered-vulnerabilities-apps-built-with-vibe-coding/">escape.tech</a>)</p>
+</div></section>
+
+<!-- 4 PROBLEM -->
+<section class="slide" id="problem" data-notes="Problem identification from the guidelines: what, who, why it matters, objectives.">
+<div class="wrap grid2">
+  <div>
+    <h2><span class="p">Security tools</span><br><span class="g">are built for experts.</span></h2>
+    <p class="sub">The people shipping the most AI-written code are students, hackathon teams, freelancers and small startups. They don't have a security team, and they don't run security tools.</p>
+  </div>
+  <div class="card">
+    <div class="k">Our objectives</div>
+    <ul class="pts" style="margin-top:0">
+      <li><b>Find</b> common vulnerabilities in a project's source code.</li>
+      <li><b>Prove</b> them by safely attacking a running app.</li>
+      <li><b>Explain</b> every finding with its proof and the exact fix.</li>
+      <li><b>Remember:</b> block a fixed bug from being committed again.</li>
+      <li><b>Learn:</b> grow the library from new disclosures, with a human approving.</li>
+      <li><b>One click:</b> usable by someone who has never run a security tool.</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 5 EXISTING -->
+<section class="slide" id="existing" data-notes="Guideline 12. Be generous to the competitors: they are bigger and deeper. Our claim is the combination and who it's for.">
+<div class="wrap">
+  <h2><span class="p">What already exists</span> <span class="g">and the gap.</span></h2>
+  <div class="scroll" style="margin-top:26px"><table>
+    <thead><tr><th>Tool</th><th>Does well</th><th>Limitation for our users</th></tr></thead>
+    <tbody>
+      <tr><td><b>Bandit · Semgrep</b></td><td>Free, fast pattern checks on source code</td><td>Code only. Reports possible issues, never proves them. Forgets fixes.</td></tr>
+      <tr><td><b>OWASP ZAP</b></td><td>Powerful attacks on a running website</td><td>Needs a running app and real security knowledge to drive.</td></tr>
+      <tr><td><b>Aikido · Snyk · CodeQL</b></td><td>All-in-one cloud platforms with auto-fix</td><td>Built for company teams; account and cloud setup.</td></tr>
+      <tr><td><b>XBOW · OpenAI Codex Security</b></td><td>AI agents that find and prove real exploits</td><td>Enterprise, paid, cloud. Not something a student runs on a laptop.</td></tr>
+      <tr><td><b>17+ vibe-code scanners</b></td><td>Made for AI-built apps, very easy</td><td>Mostly scan a deployed URL from outside, after you've shipped.</td></tr>
+      <tr class="us"><td>Trinetra</td><td>Code eye + attack eye + learning, one click</td><td>Free, offline, on your laptop, before you ship. Proof only.</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<!-- 6 SOLUTION -->
+<section class="slide" id="solution" data-notes="Trinetra means three eyes in Sanskrit, like Shiva's third eye that sees what others can't.">
+<div class="wrap">
+  <h2><span class="p">Trinetra:</span> <span class="g">three eyes.</span></h2>
+  <div class="grid3">
+    <div class="card"><div class="k">Eye one</div><h3>Code eye</h3><p>Reads every source file line by line and flags dangerous patterns: secrets in code, SQL built from user input, debug mode, weak hashing. <b style="color:var(--ink)">35 checks.</b></p></div>
+    <div class="card"><div class="k">Eye two</div><h3>Attack eye</h3><p>Sends real HTTP attacks to a running app and checks the reply. SQL injection that logs in as admin is proof, not a warning. <b style="color:var(--ink)">21 checks.</b></p></div>
+    <div class="card"><div class="k">Eye three</div><h3>Third eye</h3><p>Reads security disclosures, drafts new checks, tests them in a sandbox, and adds them only after a human approves. <b style="color:var(--ink)">The library grows.</b></p></div>
+  </div>
+  <p class="sub" style="margin-top:26px">Each check is an <b style="color:var(--gold)">astra</b>: one small Python file. Drop a new file in, and Trinetra picks it up automatically.</p>
+</div></section>
+
+<!-- 7 HOW -->
+<section class="slide" id="how" data-notes="Implementation. Point at each station. The key line is 'only proven results become findings'.">
+<div class="wrap">
+  <h2><span class="p">How a scan</span> <span class="g">works.</span></h2>
+  <div class="flow">
+    <div class="st8"><b>Load</b><span>Finds every astra file automatically.</span><code>loader.py · importlib</code></div>
+    <div class="st8"><b>Detect</b><span>Recognises the stack: Flask, Django, FastAPI…</span><code>fingerprint.py</code></div>
+    <div class="st8"><b>Run</b><span>Each astra returns proof, or nothing. One crash never stops the scan.</span><code>orchestrator.py</code></div>
+    <div class="st8"><b>Score</b><span>100 minus 25 / 18 / 10 / 4 per Critical / High / Medium / Low.</span><code>compute_score()</code></div>
+    <div class="st8"><b>Show</b><span>Live Studio, a dashboard with fixes, and a saved history.</span><code>studio/ · SQLite</code></div>
+  </div>
+  <div class="loop"><b>The wall</b> runs the same scan as a git pre-commit hook and refuses commits with High or Critical problems. <b>The third eye</b> feeds new astras into Load.</div>
+</div></section>
+
+<!-- 8 PROOF -->
+<section class="slide" id="proof" data-notes="This is the most important idea. Read the payload out loud: admin quote dash dash.">
+<div class="wrap grid2">
+  <div>
+    <h2><span class="p">Proof,</span><br><span class="g">not guesses.</span></h2>
+    <p class="sub">Every finding comes with evidence: the file and line, or the exact attack that worked. If Trinetra can't prove it, it doesn't report it. That's why people can trust it.</p>
+  </div>
+  <pre class="code"><span class="c"># astra A01: SQL injection (attack eye)</span>
+r = s.post(url + <span class="g">"/login"</span>,
+    data={<span class="g">"username"</span>: <span class="x">"admin' -- "</span>,
+          <span class="g">"password"</span>: <span class="g">"wrong"</span>})
+<span class="g">if</span> r.json().get(<span class="g">"role"</span>) == <span class="g">"admin"</span>:
+    <span class="g">return</span> True, <span class="g">"logged in as admin"</span>
+
+<span class="c"># proof shown to the user</span>
+<span class="x">[CRITICAL] SQL injection  CWE-89</span>
+  proof: POST /login username="admin' -- "
+         → logged in as admin
+  <span class="o">fix:   use parameterized queries</span></pre>
+</div></section>
+
+<!-- 9 STUDIO -->
+<section class="slide" id="studio" data-notes="Switch to the live Studio now if the room allows. Paste a GitHub link and press Scan.">
+<div class="wrap grid2">
+  <div>
+    <h2><span class="p">One click.</span><br><span class="g">No commands.</span></h2>
+    <p class="sub">Trinetra Studio: paste a GitHub link, pick a project on the laptop, or attack our demo shop. Watch all the checks light up, and the score fall as each problem is proven.</p>
+    <div class="btns"><a class="btn" href="http://127.0.0.1:8000">Open live Studio</a><span class="src" style="margin:0;align-self:center">runs on the presenting laptop</span></div>
+  </div>
+  <div class="shot"><img src="img/studio_scan.jpg" alt="Trinetra Studio scanning PyGoat: 35 checks, 17 proven in gold, safety score 0" loading="lazy"></div>
+</div></section>
+
+<!-- 10 ATTACK -->
+<section class="slide" id="attack" data-notes="ChaiCart is our own shop with planted bugs. We only ever attack things we own or public practice apps.">
+<div class="wrap grid2">
+  <div class="shot"><img src="img/attack.jpg" alt="Attack eye proving all 21 ChaiCart vulnerabilities, score 0" loading="lazy"></div>
+  <div>
+    <h2><span class="p">It attacks.</span><br><span class="g">Safely.</span></h2>
+    <p class="sub">ChaiCart is a tea shop we built with real holes. The attack eye breaks into all 21 by itself: SQL injection, stolen orders, an open admin page, template injection, a leaked secrets file.</p>
+    <p class="src">Responsible use: Trinetra only attacks apps you own or have permission to test.</p>
+  </div>
+</div></section>
+
+<!-- 11 WALL -->
+<section class="slide" id="fix" data-notes="Press Fix it for me live. Say: it shows the exact diff first, checks the file still compiles, and there is an Undo. It only fixes clear-cut patterns; the rest it explains.">
+<div class="wrap grid2">
+  <div>
+    <h2><span class="p">Don't just find it.</span><br><span class="g">Fix it.</span></h2>
+    <p class="sub">One button. Trinetra shows the exact change first, applies only safe, clear-cut fixes (leaked keys to environment variables, debug off, TLS checks on), checks the code still compiles, re-scans, and keeps an Undo.</p>
+    <div class="tags" style="margin-top:18px"><span class="tag g">Wall demo 82 → 100</span><span class="tag g">Tiredful API 46 → 64</span><span class="tag">Preview · compile check · undo</span></div>
+  </div>
+  <div class="shot"><img src="img/fix_done.jpg" alt="Fix it for me: score jumps after safe fixes, with an undo button" loading="lazy"></div>
+</div></section>
+
+<section class="slide" id="wall" data-notes="Real git, real hook. The commit with the leaked key is refused; the fixed commit goes through. The score goes 82 to 100.">
+<div class="wrap grid2">
+  <div>
+    <h2><span class="p">Bugs don't</span><br><span class="g">come back.</span></h2>
+    <p class="sub">The wall is a git pre-commit hook. Commit a leaked API key, and the commit is refused before it reaches GitHub, with the exact line and the fix. Press Fix it for me, commit again, and it goes through.</p>
+    <div class="shot" style="margin-top:22px"><img src="img/history.jpg" alt="History chart: the demo project's score rises from 82 to 100 after the fix" loading="lazy"></div>
+  </div>
+  <div class="shot"><img src="img/wall_allowed.jpg" alt="The wall blocking a commit that contains a leaked live key" loading="lazy"></div>
+</div></section>
+
+<!-- 12 THIRD EYE -->
+<section class="slide" id="third-eye" data-notes="Meaningful AI use: the AI drafts, the sandbox tests, a human approves. It never changes the library on its own. An exposed Werkzeug debugger is the kind of mistake publicly linked to Patreon's 2015 breach.">
+<div class="wrap grid2">
+  <div>
+    <h2><span class="p">It learns</span><br><span class="g">new attacks.</span></h2>
+    <p class="sub">The third eye read four disclosures. It skipped one for the wrong stack and two it already covers, then drafted a new astra for an exposed debug console.</p>
+    <ul class="pts">
+      <li>The sandbox <b>proved</b> the new astra works.</li>
+      <li>A <b>human approved</b> it. AI never changes the library on its own.</li>
+      <li>Library: <b style="color:var(--gold)">56 → 57</b>. ChaiCart: <b style="color:var(--gold)">30 → 31</b> problems found.</li>
+    </ul>
+  </div>
+  <div style="display:grid;gap:14px">
+    <div class="shot"><img src="img/eye_feed.jpg" alt="Third eye verdicts on four disclosures: three skipped, one new astra drafted" loading="lazy"></div>
+    <div class="shot"><img src="img/eye_pending.jpg" alt="Drafted astra code beside its sandbox test result and approval" loading="lazy"></div>
+  </div>
+</div></section>
+
+<!-- 13 RESULTS -->
+<section class="slide" id="results" data-notes="Read the PyGoat line and the classmate line. The classmate's project getting 90 shows we don't invent problems.">
+<div class="wrap grid2">
+  <div>
+    <h2><span class="p">Tested on</span><br><span class="g">real code.</span></h2>
+    <p class="sub">Including public projects we didn't write, and our own code. Every number here is reproducible with one command.</p>
+    <div class="tags"><span class="tag g">16 automated tests passing</span><span class="tag g">CI on every push</span><span class="tag">4,100+ lines across 86 files</span></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Project</th><th>What it is</th><th style="text-align:right">Proven</th><th style="text-align:right">Score</th></tr></thead>
+    <tbody>
+      <tr><td>ChaiCart</td><td>Our demo shop, both eyes</td><td class="n">30</td><td class="n" style="color:var(--crit)">0</td></tr>
+      <tr><td>PyGoat</td><td>Public OWASP training app</td><td class="n">17</td><td class="n" style="color:var(--crit)">0</td></tr>
+      <tr><td>DSVW</td><td>Public vulnerable web app</td><td class="n">7</td><td class="n" style="color:var(--crit)">4</td></tr>
+      <tr><td>Tiredful-API</td><td>Public vulnerable API</td><td class="n">3</td><td class="n" style="color:var(--gold)">46</td></tr>
+      <tr><td>A classmate's project</td><td>Real student app (Streamlit)</td><td class="n">1</td><td class="n" style="color:var(--ok)">90</td></tr>
+      <tr class="us"><td>Trinetra itself</td><td>We scan our own code</td><td class="n">0</td><td class="n" style="color:var(--ok)">100</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<!-- 14 LESSONS -->
+<section class="slide" id="lessons" data-notes="Industry experts love this slide. It shows we test honestly and fix our own tool.">
+<div class="wrap">
+  <h2><span class="p">What testing</span> <span class="g">taught us.</span></h2>
+  <div class="grid3">
+    <div class="card"><h3>A false alarm</h3><p>On a classmate's project, our randomness check flagged <code>output_tokens</code>, an AI word count, as a security token. We made the rule match whole words and added a regression test.</p></div>
+    <div class="card"><h3>We failed our own scan</h3><p>Trinetra first scored itself 0/100, because the detectors contain the patterns they look for. We added <code>.trinetraignore</code>, like <code>.gitignore</code>, and every scan lists what it skipped.</p></div>
+    <div class="card"><h3>Our own XSS bug</h3><p>Twice, a finding containing <code>&lt;/script&gt;</code> broke our own dashboard. We now escape it everywhere. A security tool has to be secure too.</p></div>
+  </div>
+</div></section>
+
+<!-- 15 TECH -->
+<section class="slide" id="tech" data-notes="Guideline 7: every technology answers 'why do we need this?'">
+<div class="wrap grid2">
+  <div>
+    <h2><span class="p">Built in Python.</span><br><span class="g">Every tool earns its place.</span></h2>
+    <div class="tags"><span class="tag g">re · regex</span><span class="tag g">pkgutil + importlib plugins</span><span class="tag">dataclasses</span><span class="tag">generators</span><span class="tag">OOP · inheritance</span><span class="tag">file handling</span><span class="tag">exceptions</span><span class="tag">argparse</span><span class="tag">threading</span><span class="tag">subprocess</span><span class="tag">sqlite3</span><span class="tag">json</span></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Technology</th><th>Why we need it</th></tr></thead>
+    <tbody>
+      <tr><td><b>requests</b></td><td>The attack eye sends real HTTP attacks</td></tr>
+      <tr><td><b>Flask</b></td><td>Runs ChaiCart and the Studio web app</td></tr>
+      <tr><td><b>SQLite</b></td><td>Saves scan history for the score chart</td></tr>
+      <tr><td><b>Git hooks</b></td><td>The wall: checks every commit</td></tr>
+      <tr><td><b>pytest + GitHub Actions</b></td><td>Tests and a self-scan on every push</td></tr>
+      <tr><td><b>HTML / CSS / JS</b></td><td>Shows results; Python generates the data</td></tr>
+      <tr><td><b>Ollama / Claude</b> (optional)</td><td>Lets the third eye read free-text disclosures</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<!-- 16 INNOVATION -->
+<section class="slide" id="innovation" data-notes="Guideline 13 checklist. Update the copyright line once the application is filed and you have the diary number.">
+<div class="wrap">
+  <h2><span class="p">Where the</span> <span class="g">innovation is.</span></h2>
+  <div class="grid3">
+    <div class="card"><h3>Meaningful AI</h3><p>AI drafts new checks; a sandbox tests them; a human approves. Safe auto-fix with preview and undo. Core scanning needs no AI at all.</p></div>
+    <div class="card"><h3>Automation</h3><p>The wall checks every commit; GitHub Actions scans every push.</p></div>
+    <div class="card"><h3>Data analytics</h3><p>Every scan saved to SQLite and charted, so you see a score improve as bugs get fixed.</p></div>
+    <div class="card"><h3>Social impact</h3><p>Free security for students and small builders who can't afford a security team.</p></div>
+    <div class="card"><h3>Industry relevance</h3><p>OpenAI, Anthropic, XBOW and Aikido are all building in this space right now.</p></div>
+    <div class="card"><h3>IP &amp; startup potential</h3><p id="ip">Copyright registration of the software: application prepared for the Copyright Office, India.</p></div>
+  </div>
+</div></section>
+
+<!-- 17 LIMITS & TEAM -->
+<section class="slide" id="team" data-notes="Say the limits before they ask. It builds trust.">
+<div class="wrap grid2">
+  <div>
+    <h2><span class="p">Honest limits,</span><br><span class="g">clear next steps.</span></h2>
+    <ul class="pts">
+      <li>The attack eye knows our demo shop's pages. <b>Next:</b> automatic page discovery for any app.</li>
+      <li>The code eye reads Python, with pattern rules. <b>Next:</b> JavaScript support and syntax-tree analysis.</li>
+      <li>The wall can be skipped with <code>--no-verify</code>. <b>Next:</b> required CI checks on GitHub.</li>
+      <li>It makes attacks expensive. It never claims an app is unhackable.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="k">Builder</div>
+    <p style="color:var(--ink);font-size:17px;margin:0 0 6px"><b>Sarthak J Patil</b></p>
+    <p style="margin:0 0 16px">Everything: engine, code eye, attack eye, ChaiCart, Studio, auto-fix, third eye, tests, GitHub.</p>
+    <div class="k" style="margin-top:8px">How we used AI</div>
+    <p style="margin:0">Claude helped me learn concepts, suggest code and debug. I read, ran and tested every part, fixed the bugs above myself, and can explain every file.</p>
+  </div>
+</div></section>
+
+<!-- 18 CLOSE -->
+<section class="slide" id="close" data-notes="End on the line, then stop talking. Offer to scan any GitHub repo they name, live.">
+<div class="wrap grid2">
+  <div>
+    <h2 style="font-size:clamp(32px,min(4.6vw,7.5vh),70px)"><span class="p">XBOW and OpenAI built this for big companies.</span><br><span class="g">We built it for the student who just vibe-coded their first app.</span></h2>
+    <div class="btns">
+      <a class="btn" href="https://github.com/Sarthak-Patil-1102/trinetra">GitHub repository</a>
+      <a class="btn ghost" href="http://127.0.0.1:8000">Live Studio</a>
+    </div>
+    <p class="src" style="font-size:15px">Challenge: give us your public GitHub link. We'll scan it and fix it, live.</p>
+  </div>
+  <div style="justify-self:center;text-align:center">
+    <div id="qr">github.com/Sarthak-Patil-1102/trinetra</div>
+    <p class="src" style="margin-top:10px">Scan for the code</p>
+  </div>
+</div></section>
+
+</main>
+
+<div class="notes" id="notes" role="note"><b>Speaker notes · press N to hide</b><span id="noteText"></span></div>
+<div class="bar">
+  <div class="brand"><i></i>Trinetra</div>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <span class="count" id="count">1 / 19</span>
+  <span class="hint">← → to move · N notes · F full screen</span>
+  <button class="nav" id="prev" aria-label="Previous slide">‹</button>
+  <button class="nav" id="next" aria-label="Next slide">›</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+  const deck = document.getElementById("deck");
+  const slides = [...deck.querySelectorAll(".slide")];
+  const count = document.getElementById("count");
+  const bar = document.getElementById("progBar");
+  const notes = document.getElementById("notes");
+  const noteText = document.getElementById("noteText");
+  let cur = 0;
+
+  let target = null, lockTimer = 0;  // while a button/key scroll is moving, ignore in-between slides
+  const go = i => {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    target = cur;
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => { target = null; }, 1200);
+    slides[cur].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    show();
+  };
+  const show = () => {
+    count.textContent = (cur + 1) + " / " + slides.length;
+    bar.style.width = ((cur + 1) / slides.length * 100) + "%";
+    noteText.textContent = slides[cur].dataset.notes || "";
+    if (location.hash !== "#" + slides[cur].id) history.replaceState(null, "", "#" + slides[cur].id);
+  };
+
+  const obs = new IntersectionObserver(es => {
+    for (const e of es) {
+      if (!e.isIntersecting || e.intersectionRatio <= 0.6) continue;
+      const i = slides.indexOf(e.target);
+      if (target !== null && i !== target) continue;
+      if (i === target) target = null;
+      cur = i; show();
+    }
+  }, { root: deck, threshold: [0.6] });
+  slides.forEach(s => obs.observe(s));
+
+  document.getElementById("prev").addEventListener("click", () => go(cur - 1));
+  document.getElementById("next").addEventListener("click", () => go(cur + 1));
+  document.addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(slides.length - 1);
+    else if (e.key.toLowerCase() === "n") notes.classList.toggle("on");
+    else if (e.key.toLowerCase() === "f") {
+      try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (err) { /* fullscreen not allowed here */ }
+    }
+  });
+
+  const start = () => {
+    const id = location.hash.slice(1);
+    const i = slides.findIndex(s => s.id === id);
+    if (i >= 0) { cur = i; target = i; deck.scrollTo({ left: slides[i].offsetLeft, behavior: "instant" }); }
+    show();
+  };
+  window.addEventListener("hashchange", start);
+  start();
+
+  try {
+    if (window.qrcode) {
+      const q = qrcode(0, "M");
+      q.addData("https://github.com/Sarthak-Patil-1102/trinetra");
+      q.make();
+      document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+    }
+  } catch (err) { /* offline: the link text stays */ }
+}
+</script>
+</body>
+</html>

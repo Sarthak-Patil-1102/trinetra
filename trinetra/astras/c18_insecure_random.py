@@ -10,7 +10,8 @@ EYE = "code"
 FIX = "Use the `secrets` module (or os.urandom) for tokens, passwords, OTPs and keys — never `random`."
 
 RAND = re.compile(r'\brandom\.(random|randint|choice|randrange|getrandbits|sample|shuffle)\b')
-CTX = re.compile(r'(token|secret|password|otp|nonce|session|api[_-]?key|reset|salt)', re.I)
+# whole words only: matches token / reset_token / api_key, but not tokens / output_tokens (LLM token counts)
+CTX = re.compile(r'(?<![a-z])(token|secret|password|passwd|otp|nonce|api[_-]?key|salt)(?![a-z])', re.I)
 
 
 def run(ctx):

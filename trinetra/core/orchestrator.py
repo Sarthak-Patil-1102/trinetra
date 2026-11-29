@@ -2,7 +2,8 @@
 from .astra import Finding, SEVERITY_WEIGHT
 
 
-def run_scan(ctx, astras):
+def run_scan(ctx, astras, on_progress=None):
+    """on_progress(astra, proven, evidence) is called after each astra (used by Studio's live view)."""
     findings = []
     for a in astras:
         try:
@@ -21,6 +22,8 @@ def run_scan(ctx, astras):
                     eye=getattr(a, "EYE", "attack"),
                 )
             )
+        if on_progress:
+            on_progress(a, proven, evidence)
     return findings, compute_score(findings)
 
 

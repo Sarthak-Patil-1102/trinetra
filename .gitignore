@@ -8,6 +8,7 @@ venv/
 *.db
 targets/chaicart/chaicart.db
 .trinetra/cache/
+.trinetra/studio/
 /tmp/
 
 # OS / editor
@@ -19,3 +20,6 @@ targets/chaicart/chaicart.db
 .env
 *.key
 uploads/
+
+# scan reports saved in the project root
+/*.html

@@ -1,32 +1,46 @@
-# 👁 Trinetra
+# Trinetra
 
 **A self-updating immune system for your code.**
 
+![Trinetra](https://github.com/Sarthak-Patil-1102/trinetra/actions/workflows/trinetra.yml/badge.svg)
+
 > Two eyes find today's bugs. The third sees tomorrow's.
 
-Most security scanners are a frozen checklist — they only catch yesterday's
-attacks, and they just *warn* you. Trinetra is different. It has three eyes:
+Most security scanners are a frozen checklist: they only catch yesterday's
+attacks, and they just *warn* you. Trinetra has three eyes:
 
-1. **Reads your code** (static analysis) for weak spots.
-2. **Attacks a running copy** and *proves* the exploit with real evidence —
-   not "this might be vulnerable," but "here's the request that broke it."
-3. **Learns tomorrow's attacks** — it watches public security disclosures and
-   grows a new attack-plugin (an *astra*) for each new technique, using a
-   brain you choose (a local Ollama model, Claude, anything).
+1. **Reads your code** (static analysis) for weak spots: 35 checks.
+2. **Attacks a running copy** and *proves* the exploit with real evidence:
+   not "this might be vulnerable," but "here's the request that broke it." 21 checks.
+3. **Learns tomorrow's attacks**: it reads public security disclosures and
+   drafts a new check (an *astra*) for each new technique, using a brain you
+   choose. A human approves every new astra before it goes live.
 
-It also **remembers**: every proven exploit becomes a regression test wired
-into a git pre-commit hook, so a fixed bug can never silently come back — even
-if an AI coding tool rewrites the code later.
+It also **remembers**: a git pre-commit hook (the *wall*) blocks any commit that
+brings back a High or Critical problem.
 
-## Why I built this
-I kept reading that ~45% of AI-generated code ships with a vulnerability, and
-that AI coding agents re-introduce already-fixed bugs most of the time. The
-tools that check for this are siloed per-platform, only warn, and never learn.
-I wanted one tool, independent of whoever wrote the code, that proves the hole,
-remembers it, and keeps itself current.
+## Trinetra Studio: one click, no commands
+Double-click **`Start Trinetra Studio.command`** (Mac), or run:
+```bash
+python3 -m trinetra.cli studio
+```
+It opens at `http://127.0.0.1:8000` (your laptop only) and lets you:
+- **Scan** a GitHub link, a project folder, or the bundled ChaiCart demo shop, and watch every check light up live
+- **Attack lab**: start ChaiCart, open its holes in the browser, then let the attack eye prove all 21
+- **The wall**: a real git demo where a commit with a leaked key is blocked and the fix goes through
+- **Third eye**: read the feed, sandbox-test the drafted astra, approve it, and watch the library grow
+- **History**: every scan saved to SQLite and charted, so you can see a score improve as bugs get fixed
+
+## Why we built this
+Veracode's 2025 GenAI Code Security Report found that AI-generated code
+introduced a security flaw in 45% of its test cases. The people shipping the
+most AI-written code (students, hackathon teams, small startups) rarely run
+security tools, and most tools only warn and never learn. We wanted one free,
+offline tool that proves the hole, shows the fix, remembers it, and keeps
+itself current.
 
 ## What it protects against
-25+ attack types across:
+56 checks across:
 - **Broken access control** — IDOR, missing auth, privilege escalation (mass assignment)
 - **Business logic** — price tampering, negative quantity, coupon reuse
 - **Injection** — SQLi, reflected XSS, SSTI
@@ -69,28 +83,26 @@ disclosure into a new astra), and the brain is pluggable — three are wired:
 Every drafted astra is sandbox-validated (`trinetra validate`) and needs human
 approval before it goes live.
 
-## Brains (pluggable) — adding your own
-The third eye uses a *brain* to turn a disclosure into a new astra. Brains are
-pluggable by design: pick one per run with `trinetra feed --brain <name>`.
+## Brains (pluggable)
+The third eye uses a *brain* to turn a disclosure into a new astra. Pick one per
+run with `trinetra feed --brain <name>`:
 
-- `template` — offline, deterministic, no model. The default; always works.
-- `ollama` — a local model (private, free). **Reserved — not wired by default
-  yet.** The slot exists; see below to finish it.
-- add `claude`, `fable`, or anything else in one line.
+- `template`: offline and deterministic, no model. The default; always works.
+- `ollama`: a free local model, so your code never leaves your machine.
+- `claude`: Anthropic's API, for higher-quality drafts of free-text disclosures.
 
-To add a brain, open `trinetra/brain/registry.py` and look for the
-`ADD A NEW BRAIN HERE` block: write a small class with a `.name` and a
-`.draft_astra(entry) -> str`, then register it in the `BRAINS` map. Done. A
-brain that's offline or misconfigured degrades gracefully — it reports the
-error for that entry instead of crashing the feed.
+To add a brain, write a small class with a `.name` and a
+`.draft_astra(entry) -> str` and register it in `BRAINS` in
+`trinetra/brain/registry.py`. A brain that is offline degrades gracefully: the
+feed reports the error for that entry instead of crashing. Every drafted astra
+is sandbox-validated and needs human approval before it goes live.
 
-## 🧠 Brains (pluggable — reserved for growth)
-The third eye needs a model to turn a disclosure into a new astra, and that
-model is swappable: a free local Ollama, Claude, Fable, anything. Today the
-offline `TemplateBrain` is active; real models are a documented drop-in. See
-[`trinetra/brain/README.md`](trinetra/brain/README.md) for the one-method
-interface and how to add one. Every drafted astra is sandboxed and needs human
-approval before it goes live.
+## Scanning Trinetra itself
+Trinetra scans its own repository on every push (GitHub Actions) and scores
+100/100. `.trinetraignore` lists the paths the code eye skips here, and every
+scan prints that list: the detector rules (they contain the patterns they look
+for), the deliberately vulnerable ChaiCart demo, the test samples, and the wall
+demo's fake key.
 
 ## Honest limits (read these)
 - Trinetra makes an app *expensive to hack and always current* — **not
@@ -102,15 +114,16 @@ approval before it goes live.
   different kind of app (e.g. a Streamlit data dashboard) means "clean on the
   checks Trinetra currently runs," not "fully audited."
 
-## ⚠️ Responsible use
+## Responsible use
 Trinetra runs real exploits. **Only run it against targets you own or have
 written permission to test.** `targets/chaicart` is a deliberately vulnerable
 demo app; its "secrets" are fake demo values, not a real leak. Attacking
 systems you don't own is illegal.
 
 ## Status
-Student project (MIT-WPU, F.Y. B.Tech). Built as a working prototype. See
-`SPEC.md` for the design and build log.
+Built by Sarthak J Patil. Pitch deck:
+[sarthak-patil-1102.github.io/trinetra](https://sarthak-patil-1102.github.io/trinetra/).
+See `SPEC.md` for the design and build log.
 
 ## License
 MIT — see `LICENSE`.

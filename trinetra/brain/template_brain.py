@@ -31,7 +31,7 @@ def run(ctx):
         except Exception:
             continue
         if _EXPECT in r.text:
-            return True, f"GET {{ep}}?{{_PARAM}}={{_PAYLOAD}} -> response contained {{_EXPECT!r}} (payload executed)"
+            return True, f"GET {{ep}}?{{_PARAM}}={{_PAYLOAD}} -> response contained {{_EXPECT!r}} (vulnerable behaviour confirmed)"
     return False, "not vulnerable"
 '''
 

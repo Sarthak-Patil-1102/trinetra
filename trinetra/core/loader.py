@@ -8,6 +8,7 @@ REQUIRED = ("ID", "NAME", "SEVERITY", "CWE", "FIX", "run")
 
 
 def load_astras():
+    importlib.invalidate_caches()  # pick up astras approved while the program is running
     mods = []
     for m in pkgutil.iter_modules(astras_pkg.__path__):
         if m.name.startswith("_"):

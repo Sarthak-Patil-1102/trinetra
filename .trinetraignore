@@ -1,0 +1,19 @@
+# Paths Trinetra's code eye skips when scanning THIS repo (like .gitignore).
+# Every scan prints this list, so nothing is hidden silently.
+
+# The detector rules contain the attack patterns they search for (e.g. the
+# debug-mode rule contains the text "debug=True"), so scanning them only
+# reports the rules themselves.
+trinetra/astras/
+
+# ChaiCart is our deliberately vulnerable demo shop. Its bugs are planted on
+# purpose so the attack eye has something legal to attack.
+targets/
+
+# Demo files for Studio's wall demo: one contains a FAKE leaked key on purpose,
+# so the wall has something to block.
+trinetra/studio/fixtures/
+
+# The test suite feeds small vulnerable code samples to the detectors to
+# check that they fire, so it contains those patterns on purpose.
+tests/

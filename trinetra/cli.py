@@ -11,6 +11,9 @@ from trinetra.core.loader import load_astras
 from trinetra.core.orchestrator import run_scan
 from trinetra.core.report import terminal_report, json_report, html_report
 from trinetra.core import memory
+from trinetra.core.sast import load_ignore
+
+RED, GREEN, RESET = "\033[91m", "\033[92m", "\033[0m"
 
 CHAICART = os.path.join(os.path.dirname(__file__), "..", "targets", "chaicart", "app.py")
 PKG_PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # dir to put on PYTHONPATH
@@ -55,6 +58,9 @@ def cmd_scan(args):
         findings, score = run_scan(ctx, selected)
         label = url if attack_enabled else source
         terminal_report(findings, score, len(selected), label)
+        ignored = load_ignore(source) if source else []
+        if ignored:
+            print(f"  note: .trinetraignore skips {len(ignored)} path(s): {', '.join(ignored)}\n")
         if args.json:
             json_report(findings, score, args.json)
         if args.html:
@@ -62,6 +68,11 @@ def cmd_scan(args):
     finally:
         if proc:
             proc.terminate()
+    if args.fail_on:  # for CI: a non-zero exit fails the build
+        order = ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+        limit = order.index(args.fail_on.upper())
+        if any(order.index(f.severity) >= limit for f in findings):
+            return 1
     return 0
 
 
@@ -139,10 +150,11 @@ def _learned_ids(all_astras):
     learned = set()
     for a in all_astras:
         try:
-            if "AUTO-DRAFTED" in open(a.__file__).read():
-                learned.add(a.ID)
-        except Exception:
-            pass
+            with open(a.__file__) as fh:
+                if "AUTO-DRAFTED" in fh.read():
+                    learned.add(a.ID)
+        except OSError:
+            continue  # unreadable astra file: just don't mark it as learned
     return learned
 
 
@@ -296,6 +308,37 @@ def cmd_review(args):
     return 0
 
 
+def cmd_fix(args):
+    from trinetra.core import fixer
+    source = os.path.abspath(args.source)
+    if fixer.is_protected(source, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))):
+        print("  ChaiCart and the other demo targets stay broken on purpose; not fixing them.")
+        return 1
+    plans = fixer.plan(source)
+    n, ids = fixer.summary(plans)
+    if not plans:
+        print("  No automatic fixes: remaining findings need a human (see `scan` for how to fix each).")
+        return 0
+    for p in plans:
+        for c in p["changes"]:
+            print(f"  {p['file']}:{c['line']}  [{c['astra']}]")
+            print(f"  {RED}- {c['before']}{RESET}")
+            print(f"  {GREEN}+ {c['after']}{RESET}")
+    print(f"\n  {n} safe fix(es) in {len(plans)} file(s): {', '.join(ids)}")
+    if not args.apply:
+        print("  Preview only. Run again with --apply to write the changes.\n")
+        return 0
+    backup = fixer.apply(plans)
+    print(f"  Applied: {len(backup)} file(s) rewritten. Every fixed file was checked to still compile.\n")
+    return 0
+
+
+def cmd_studio(args):
+    from trinetra.studio.server import run
+    run(port=args.port, open_browser=not args.no_browser)
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(prog="trinetra", description="A self-updating immune system for code.")
     sub = p.add_subparsers(dest="cmd")
@@ -305,6 +348,8 @@ def main():
     s.add_argument("--source", default=None, help="path to source for the code-reading eye")
     s.add_argument("--json", default=None, help="write a JSON report to this path")
     s.add_argument("--html", default=None, help="write an HTML report to this path")
+    s.add_argument("--fail-on", default=None, choices=["low", "medium", "high", "critical"],
+                   help="exit with code 1 if any finding is at least this severe (for CI)")
     s.set_defaults(func=cmd_scan)
 
     a = sub.add_parser("arm", help="install the pre-commit wall into a repo")
@@ -350,6 +395,16 @@ def main():
     db.add_argument("--serve", action="store_true", help="run a live local web dashboard")
     db.add_argument("--port", type=int, default=7000)
     db.set_defaults(func=cmd_dashboard)
+
+    fx = sub.add_parser("fix", help="safely fix the simplest findings (preview first, --apply to write)")
+    fx.add_argument("--source", required=True, help="project folder to fix")
+    fx.add_argument("--apply", action="store_true", help="write the changes (default: preview only)")
+    fx.set_defaults(func=cmd_fix)
+
+    st = sub.add_parser("studio", help="open Trinetra Studio: the one-click web app")
+    st.add_argument("--port", type=int, default=8000)
+    st.add_argument("--no-browser", action="store_true", help="don't open the browser automatically")
+    st.set_defaults(func=cmd_studio)
 
     args = p.parse_args()
     if not getattr(args, "cmd", None):
